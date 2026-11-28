@@ -296,8 +296,8 @@ section{
 
 .clock-1, .clock-2 {
     position: absolute;
-    width: 5vw;
-    height: 5vw;
+    width: 4vw;
+    height: 4vw;
     border: 1px solid #000;
     border-radius: 50%;
     transform: rotate(0deg);
@@ -321,26 +321,26 @@ section{
   /* The Electrons */
   .clockHand1 {
     position: absolute;
-    top: 2.5vw;
-    left: 2.5vw;
+    top: 2vw;
+    left: 2vw;
     width: 1px;
-    height: 2vw;
+    height: 1.6vw;
     background-color: #000;
   }
 
   .clockHand2 {
     position: absolute;
-    top: 2.5vw;
-    left: 2.5vw;
+    top: 2vw;
+    left: 2vw;
     width: 1px;
-    height: 1vw;
+    height: 1.6vw;
     background-color: #000;
   }
 
   #cockHand3{
     position: absolute;
-    top: 2.25vw;
-    left: 2.25vw;
+    top: 1.8vw;
+    left: 1.8vw;
     width: 0.3vw;
     height: 0.3vw;
     border-radius: 50%;
@@ -353,6 +353,13 @@ section{
 /* ============================ SPEED & TIMEILNE STUFF */
 .slider-wrapper {
   width: 100%;
+}
+
+.speed-wrapper{
+    padding-top: 6vw;
+    padding-bottom: -15vw;
+    margin-top: 2vw;
+    margin-bottom: -4vw;
 }
 
 .sliding-meter {

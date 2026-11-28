@@ -111,7 +111,7 @@ const earthInterval = setInterval(() => {
     updateApocolypseTimer();
   }, 1000);
 // --------------------------------------------------------------------------------------------------
-}, .00001); //ticking speed !!! 1000 default
+}, 1000); // ********************************************************** ticking speed !!! 1000 default **********************************************************
 
 setInterval(() => {
   //console.log(endOfWorld);// endOfWorld is Key here
@@ -206,15 +206,29 @@ function updateWater() {
 
 // ============================================== EARTH INTERVAL
 const meter = document.getElementById("myMeter");
-const TOTAL_POOL = endOfWorld;      // capture before the countdown starts
-const SPEED = 10000;               // game seconds per real second (tune this) 1 default
+// ********************************************************** game seconds per real second (tune this) 1 default **********************************************************
+const speedMeter = document.getElementById("speedMeter");   // grab the element
+const speedLabel = document.getElementById("speedLabel");
+
+const TOTAL_POOL = endOfWorld; // capture before the countdown starts
+const MIN_SPEED = 1; // real time
+const MAX_SPEED = 1000000; // fast forward
+let SPEED = MIN_SPEED;
 let isScrubbing = false;
 let lastTime = performance.now();
 
 meter.min = 0;
 meter.max = TOTAL_POOL;
-meter.step = 1; // 1 second per step (see note below) !!!
+meter.step = "any";         // "any" lets the thumb sit between whole seconds
 meter.value = 0;
+
+// Slider position 0-100 -> speed 1 to 100000 on a log curve
+speedMeter.addEventListener("input", () => {
+  const t = Number(speedMeter.value) / 100;               // 0 to 1
+  SPEED = Math.round(MIN_SPEED * Math.pow(MAX_SPEED / MIN_SPEED, t));
+  speedLabel.textContent = SPEED + "x";
+});
+
 
 // User drags -> clock
 meter.addEventListener("input", () => {
