@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap');
+*{ font-family: "Shadows Into Light", cursive, sans-serif; color: black;}
+
+a{
+    background-color: rgb(220,220,220);
+    padding: 0.5em;
+    transition: 0.2s ease;
+}
+
+a:hover{
+    color: blue;
+    font-size: 1.15em;
+    background-color: rgb(200,200,220);
+    padding: 0.75em;
+    font-weight: 900;
+}
+
+header{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.flex-box{
+    display: flex;
+}
+
+section{
+    height:90vh;
+    width: 100%;
+    border-radius: 2.5vw;;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section h1{
+    color: white;
+}
+
+
+.beep{
+    background-color: red;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.boop{
+    background-color: blue;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.over-head{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    perspective: 600px;
+    margin: 100px auto;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    /* Tilt slightly so multiple faces are visible */
+    transform: rotateX(-20deg) rotateY(30deg); 
+}
+
+.face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid #333;
+    background: rgba(179, 0, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 5em;
+    color: white;
+    transition: background 0.8s ease;
+}
+
+.front  { transform: rotateY(0deg) translateZ(100px); }
+.back   { transform: rotateY(180deg) translateZ(100px); }
+.right  { transform: rotateY(90deg) translateZ(100px); }
+.left   { transform: rotateY(-90deg) translateZ(100px); }
+.top    { transform: rotateX(90deg) translateZ(100px); }
+.bottom { transform: rotateX(-90deg) translateZ(100px); }
