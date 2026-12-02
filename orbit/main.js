@@ -157,10 +157,10 @@ function updateGlobeColor() {
   airBar.style.backgroundColor = `rgb(${hue/1.05}, ${hue / 1.05}, ${hue/1.05})`;
   radBar.style.background = `linear-gradient(rgb(255,255,255), rgb(${hue2 * 150}, ${hue2 * 200}, 0))`;
 
-  waterRead.textContent= `${waterVal} Exaliters (EL)`;
-  foodRead.textContent= `${foodVal} Yottajoules (YJ)`;
-  airRead.textContent= `${airVal} Air Quality Index (AQI)`;
-  radRead.textContent= `${radVal} Micro Sievert (mSv)`;
+  waterRead.innerHTML= `<span>${waterVal}</span> Exaliters (EL)`;
+  foodRead.innerHTML= `<span>${foodVal}</span> Yottajoules (YJ)`;
+  airRead.innerHTML= `<span>${airVal}</span> Air Quality Index (AQI)`;
+  radRead.innerHTML= `<span>${radVal}</span> Micro Sievert (mSv)`;
 }
 
 function updateContinentColor() {
@@ -267,37 +267,11 @@ requestAnimationFrame(frame);
 
 const overlayInfo = document.querySelector(".overlay-info");
 
-document.addEventListener('mousemove', (e) => {
-  // Update the circle's position based on viewport coordinates
-  overlayInfo.style.left = `${e.clientX}px`;
-  overlayInfo.style.top = `${e.clientY}px`;
-});
-
-earthColor2.addEventListener('mouseenter', () => {
-    console.log('Mouse entered home!');
-    overlayInfo.style.display='block'; 
-});
-  
-earthColor2.addEventListener('mouseleave', () => {
-    console.log('Mouse left home!');
-    overlayInfo.style.display='none';
-});
-
 // whole is 63954000; increments of 10659000
 function updateText() {
   const title = document.querySelector(".overlay-info h1");
   const paragraph = document.querySelector(".overlay-info p");
-  if (endOfWorld > 60000000) {            // zone 1: 63954000 -> 53295001
-    title.textContent = "Right now";
-    paragraph.innerHTML= `
-                    The earth's conditions and consumables (food and water) are all at adequet levels, 
-                    but with modern industrializations, we will degrade this over time.<br><br>
-                    The Orbit corp facilites around the world monitor the health of our earth, 
-                    gauging our saftey based on <strong>Yottajoules &#9889;</strong> of energy from food, 
-                    <strong>Exaliter &#128167;</strong> of water, and <strong>Sieverts &#9762;</strong> of Radiation. 
-                    Air quality is measured on an <strong>AQI &#128168;</strong> scale from 0 to 500.
-                    `;
-  } else if (endOfWorld > 53295000) {     // zone 2
+  if (endOfWorld >= 42636000 && endOfWorld < 53295000) {     // zone 2
     title.textContent = "4 months in";
     paragraph.innerHTML= `
                     Earth is losing it's wild life such as certain large whales and birds, as they either
@@ -306,14 +280,14 @@ function updateText() {
                     Food is getting harder to come by but still accessible for most people. The oceans 
                     have also become more shallow.
                     `;
-  } else if (endOfWorld > 42636000) {     // zone 3
+  } else if (endOfWorld >= 31977000 && endOfWorld < 42636000) {     // zone 3
     title.textContent = "8 months in";
     paragraph.innerHTML= `
                     Earth's air gets heavier and now the radiation is noticibly causing more cancer among 
                     the population. We have lost roughly a third of our crops and fish are now much more 
                     scarce, leading to economic collapse in many fishing and marine industries.
                     `;
-  } else if (endOfWorld > 31977000) {     // zone 4
+  } else if (endOfWorld >= 21318000 && endOfWorld < 31977000) {     // zone 4
     title.textContent = "12 months in";
     paragraph.innerHTML= `
                     Few places on earth are left inhabitable, and the oceans are half empty compared to 
@@ -321,14 +295,14 @@ function updateText() {
                     keeping men and women alive. If you are alive, you're most likely a citizen of a mega-city.
                     Air is so toxic you now require hourly breaks to use a respirator station.
                     `;
-  } else if (endOfWorld > 21318000) {     // zone 5
+  } else if (endOfWorld >= 10659000 && endOfWorld < 21318000) {     // zone 5
     title.textContent = "16 months in";
     paragraph.innerHTML= `
                     Food continues to grow scarce and the radiation has grown so potent that now the government 
                     mandates mega-cities to keep as much sunlight and air excluded from indoor spaces as possible.
                     Fish are on the brink of extinction and our recources are in a grim state of depletion.
                     `;
-  } else if (endOfWorld > 0) {            // zone 6: 10659000 -> 1
+  } else if (endOfWorld > 0 && endOfWorld < 10659000) {            // zone 6: 10659000 -> 1
     title.textContent = "20 months in";
     paragraph.innerHTML= `
                     At this point, fish have become a myth, and land grown food has become a distant memory of the past.
@@ -336,13 +310,24 @@ function updateText() {
                     Nearly 75% of our population has disapeared and our fusion reactors are not enough to power what is 
                     needed to pump oxygen and water purification.
                     `;
-  } else {                                // time is up
+  } else if (endOfWorld == 0) {                                // time is up
     title.textContent = "IT'S OVER";
     paragraph.innerHTML= `
                     Humanity has perished here on earth. The oceans are dry or a pile of sludge and the air is barley 
                     able to be seen through. The radiation is now the new dominant entity of the atmosphere and the only 
                     remaining men and women now reside in Orbit corp space crafts.<br><br>
-                    Will your family be a part of those survivors? REGISTER NOW!
+                    Will your family be a part of those survivors?<br> REGISTER NOW!
+                    `;
+  }
+  else{
+    title.textContent = "Right Now";
+    paragraph.innerHTML= `
+                    The earth's conditions and consumables (food and water) are all at adequet levels, 
+                    but with modern industrializations, we will degrade this over time.<br><br>
+                    The Orbit corp facilites around the world monitor the health of our earth, 
+                    gauging our saftey based on <strong>Yottajoules &#9889;</strong> of energy from food, 
+                    <strong>Exaliter &#128167;</strong> of water, and <strong>Sieverts &#9762;</strong> of Radiation. 
+                    Air quality is measured on an <strong>AQI &#128168;</strong> scale from 0 to 500.
                     `;
   }
 }
