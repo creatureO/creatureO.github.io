@@ -414,16 +414,30 @@ place-items: end;
 
 .grid-area{
 display: grid;
-grid-template-columns: repeat(10, 1fr);
+grid-template-columns: repeat(20, 1fr);
 place-items: center;
 column-gap:5px;
 row-gap: 10px;
-max-height: 30vw;
+max-height: 100vw;
+width: 35vw;
 overflow-y: auto;
 }
 
 .grid-area img{
     max-width: 1vw;
+}
+
+#rocket{
+    margin-right: -2vw;
+    max-width: auto;
+    position: relative;
+}
+
+#rocket foreignObject{
+    fill: white;
+    position: absolute;
+    font-size: 1em;
+    white-space: wrap;
 }
 
 /* ======= FOOTER ======== */
