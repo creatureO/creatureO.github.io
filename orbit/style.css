@@ -280,8 +280,9 @@ section{
 }
 
 #globeWater svg{
-    height: 100%;
-    position: absolute
+    min-height: 100%;
+    height: 20vw;
+    position: absolute;
 }
     
     #globeContinents {
