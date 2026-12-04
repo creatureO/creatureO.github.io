@@ -47,6 +47,7 @@ nav li a{
 
 main{
     max-width: 100vw;
+    overflow-x: hidden;
 }
 
 /*.price-and-time{ contains sliding info in the left side
@@ -292,7 +293,7 @@ section{
     height:fit-content;
     animation: scroll-left 5s linear infinite;
     }
-    
+
     @keyframes scroll-left {
     from { transform: translateX(0%); }
     to   { transform: translateX(-50%); }
