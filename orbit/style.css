@@ -206,7 +206,6 @@ section{
 }
 
 #foodBar {
-    color: white; 
     background-color:#24FFAA;
     height: 2vw;
     clip-path: polygon(50% 0%,100% 0%, 100% 100%, 20% 100%);
@@ -220,6 +219,16 @@ section{
     background-color:#DEDEDE; 
     width:100%; 
     height: 30vw;
+}
+
+#airBar p{
+    color: #ffffff;
+    mix-blend-mode: difference;
+}
+
+#foodBar p{
+    color: #ffffff;
+    mix-blend-mode: normal;
 }
 
 #radBar {
@@ -283,10 +292,6 @@ section{
     padding: 1vw;
     width: 25vw;
     height: fit-content;
-}
-
-.background-graphic .info-card{
-    background-color: rgb(255, 255, 255);
 }
 
 .info-card p{

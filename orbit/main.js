@@ -153,11 +153,11 @@ function updateGlobeColor() {
   const radVal = (1000/(readVal+0.66)-500).toFixed(2);
 
   earthColor2.style.backgroundColor = `rgb(${hue/16 + 50}, ${hue/8 + 100}, ${hue})`;
-  earthColor2.style.border = `solid ${hue/7.5}px rgb(${hue/1.05}, ${hue / 1.05}, ${hue/1.05})`;
+  earthColor2.style.border = `solid ${hue/7.5}px rgb(${hue/0.75}, ${hue /0.75}, ${hue/0.75})`;
   earthColor2.style.outline = `solid ${thick/1}px rgb(${hue2 * 150}, ${hue2 * 200}, 0)`;
   earthColor2.style.margin = `${thick/15}vw`;
   waterBar.style.backgroundColor = `rgb(${hue/16 + 50}, ${hue/8 + 100}, ${hue})`;
-  airBar.style.backgroundColor = `rgb(${hue/1.05}, ${hue / 1.05}, ${hue/1.05})`;
+  airBar.style.backgroundColor = `rgb(${hue/0.75}, ${hue /0.75}, ${hue/0.75})`;
   radBar.style.background = `linear-gradient(rgb(255,255,255), rgb(${hue2 * 150}, ${hue2 * 200}, 0))`;
   //flexBoxColor.style.background = `linear-gradient(rgb(${hue + 50}, ${hue + 50}, ${hue + 50}, ${hue * 0.5}), rgb(0,0,0, 0.0))`;
 
