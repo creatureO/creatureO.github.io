@@ -12,7 +12,7 @@ function updateTimer() {
   const formattedMin = String(minutes).padStart(2, "0");
   const formattedSec = String(seconds).padStart(2, "0");
 
-  countdownDisplay.textContent = `${formattedHours}:${formattedMin}:${formattedSec}`;
+  countdownDisplay.innerHTML = `Hours: ${formattedHours} &nbsp;&nbsp;&nbsp; Minutes: ${formattedMin} &nbsp;&nbsp;&nbsp; Seconds: ${formattedSec}`;
 }
 
 // Run once immediately so there isn't a 1-second delay before updating
@@ -24,7 +24,7 @@ const countdownInterval = setInterval(() => {
 
   if (timeRemaining < 0) {
     clearInterval(countdownInterval);
-    countdownDisplay.textContent = "00:00:00"; // Or "Time's up!"
+    countdownDisplay.innerHTML = `Hours:0 &nbsp;&nbsp;&nbsp; Minutes:0 &nbsp;&nbsp;&nbsp; Seconds:0`; // Or "Time's up!"
     
     return;
   }
@@ -121,7 +121,7 @@ setInterval(() => {
 
 
 // ============================================== EARTH INTERVAL
-const flexBoxColor = document.getElementById("flexBoxColor");
+//const flexBoxColor = document.getElementById("flexBoxColor");
 
 const earthColor1 = document.querySelector(".cls-1");
 const earthColor2 = document.getElementById("globeWater");
@@ -153,13 +153,13 @@ function updateGlobeColor() {
   const radVal = (1000/(readVal+0.66)-500).toFixed(2);
 
   earthColor2.style.backgroundColor = `rgb(${hue/16 + 50}, ${hue/8 + 100}, ${hue})`;
-  earthColor2.style.border = `solid ${hue/5}px rgb(${hue/1.05}, ${hue / 1.05}, ${hue/1.05})`;
-  earthColor2.style.outline = `solid ${thick}px rgb(${hue2 * 150}, ${hue2 * 200}, 0)`;
-  earthColor2.style.margin = `${thick/10}vw`;
+  earthColor2.style.border = `solid ${hue/7.5}px rgb(${hue/1.05}, ${hue / 1.05}, ${hue/1.05})`;
+  earthColor2.style.outline = `solid ${thick/1}px rgb(${hue2 * 150}, ${hue2 * 200}, 0)`;
+  earthColor2.style.margin = `${thick/15}vw`;
   waterBar.style.backgroundColor = `rgb(${hue/16 + 50}, ${hue/8 + 100}, ${hue})`;
   airBar.style.backgroundColor = `rgb(${hue/1.05}, ${hue / 1.05}, ${hue/1.05})`;
   radBar.style.background = `linear-gradient(rgb(255,255,255), rgb(${hue2 * 150}, ${hue2 * 200}, 0))`;
-  flexBoxColor.style.background = `linear-gradient(rgb(${hue + 50}, ${hue + 50}, ${hue + 50}), rgb(255,255,255))`;
+  //flexBoxColor.style.background = `linear-gradient(rgb(${hue + 50}, ${hue + 50}, ${hue + 50}, ${hue * 0.5}), rgb(0,0,0, 0.0))`;
 
   waterRead.innerHTML= `<span>${waterVal}</span> Exaliters (EL)`;
   foodRead.innerHTML= `<span>${foodVal}</span> Yottajoules (YJ)`;
@@ -181,7 +181,7 @@ function updateContinentColor() {
 
 // ============================================== WHEAT STUFF
 const BASE_Y = 90;      // bottom of the rects (your y=40 + height=50)
-const MAX_H = 50;
+const MAX_H = 72;
 const wheatRects = document.querySelectorAll('.wheat');
 function updateWheat() {
   const pct = endOfWorld / TOTAL_POOL;
@@ -204,7 +204,7 @@ function updateWheat() {
 function updateWater() {
   const pct = (endOfWorld / TOTAL_POOL) *10;
   const waterlevel = document.getElementById('waterBar');
-  waterlevel.style.height= `${pct/1.5}vw`;
+  waterlevel.style.height= `${pct/1.5 + 1}vw`;
 }
 
 

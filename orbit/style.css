@@ -72,11 +72,13 @@ main{
 
 #priceTag{
  white-space: nowrap;
- font-size: 1.25em;
+ font-weight: 900;
+ font-size: 1.3em;
 }
 
 #launchTimer{
-    font-size: 1.25em;
+    font-weight: 900;
+    font-size: 1.3em;
 }
 
 /*.info-bar h2{
@@ -155,28 +157,42 @@ section{
     padding: 0px;
 } 
 
+.background-graphic{
+    position: relative;
+    height:42vw;
+}
+
+.forground-graphic{
+    position: absolute;
+    top: 3vw;
+    width: 100vw;
+}
+
 #waterBar, #foodBar, #airBar, #radBar{
     display:flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: start;
     width: 100%;
     padding: 1vw 0vw;
+    padding-top: 0vw;
     position: relative;
 }
 
 #waterBar h2, #foodBar h2, #airBar h2, #radBar h2{
     position: absolute;
-    top:0.5vw; 
-    left:20vw;
+    top: 0; 
+    right: 16vw;
     font-size: 1.25vw;
+    padding: 0.5vw 0vw;
 }
 
 #waterBar p, #foodBar p, #airBar p, #radBar p{
     font-size: 1vw;
     display: flex;
+    justify-content: end;
     white-space: nowrap;
     margin: 0px;
-    padding: 0vw 2vw;
+    padding: 0.5vw 2vw;
 }
 
 #waterBar span, #foodBar span, #airBar span, #radBar span{
@@ -192,17 +208,25 @@ section{
 #foodBar {
     color: white; 
     background-color:#24FFAA;
-    height: 1vw;
-    clip-path: polygon(0% 0%, 30% 0%, 50% 100%, 0% 100%);
+    height: 2vw;
+    clip-path: polygon(50% 0%,100% 0%, 100% 100%, 20% 100%);
     position: absolute; 
     bottom:0px; 
     left: 0px;
 }
 
-#airBar{color: white; background-color:#DEDEDE; width:100%; height: 8vw;}
+#airBar{
+    color: white; 
+    background-color:#DEDEDE; 
+    width:100%; 
+    height: 30vw;
+}
 
-#radBar {background: linear-gradient(rgb(255,255,255), rgb(94, 110, 0)); width:100%;}
-
+#radBar {
+    background: linear-gradient(rgb(255,255,255), rgb(94, 110, 0)); 
+    width:100%; 
+    height: 2vw;
+}
 
 #waterFish{
     max-width: 10%;
@@ -233,9 +257,19 @@ section{
     }
 }
 
+.wheat{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 0vw 2vw;
+    max-width: 35vw;
+    max-height: 20vw;
+}
+
+
 .flex-box{
     display: flex;
-    column-gap: 10vw;
+    column-gap: 4vw;
     padding: 2vw;
 }
 
@@ -251,12 +285,18 @@ section{
     height: fit-content;
 }
 
+.background-graphic .info-card{
+    background-color: rgb(255, 255, 255);
+}
+
 .info-card p{
     max-width: 25em;
 }
 
 .overlay-info{
     min-height: 15em;
+    max-height: 15vw;
+    overflow-y: auto;
     /*position: fixed; 
     top: 0;
     left: 0;
@@ -271,8 +311,8 @@ section{
 }
 
 #globeWater{
-    width: 20vw;
-    height: 20vw;
+    width: 16vw;
+    height: 16vw;
     background-color: #3b82f6;
     border-radius: 50%;
     position: relative;
@@ -362,16 +402,18 @@ section{
 
 /* ============================ SPEED & TIMEILNE STUFF */
 .slider-wrapper {
-  width: 100%;
+  position:relative;
+  z-index: 60;
+  padding: 0vw;
 }
 
 .sliding-meter {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 12px;
-  background: #e0e0e0;
-  border-radius: 6px;
+  height: 2px;
+  background: #000000;
+  border-radius: 0px;
   outline: none;
   cursor: pointer;
 }
@@ -405,10 +447,14 @@ section{
 }
 
 .time-line{
+    position:relative;
+    z-index: 55;
     margin: 0vw 2vw;
 }
 
 .grid-pieces{
+position:relative;
+z-index: 50;
 width: 100%;
 display: grid;
 grid-template-columns: repeat(6, 1fr);
